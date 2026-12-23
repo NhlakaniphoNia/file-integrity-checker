@@ -4,3 +4,8 @@ def hash_file (path):
     with open (path,"rb") as file:
          hasher.update (file.read())
     return hasher.hexdigest()  
+def save_baseline(path):
+    baseline_path = path + ".sha256"
+    fingerprint = hash_file(path)
+    with open(baseline_path, "w") as baseline_file: 
+        baseline_file.write(fingerprint)
